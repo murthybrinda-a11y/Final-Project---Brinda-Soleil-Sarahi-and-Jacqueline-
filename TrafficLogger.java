@@ -1,3 +1,4 @@
-public class TrafficLogger {
-    
+public class TrafficLogger extends ClientDevice
+{
+
 }

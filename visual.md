@@ -1,0 +1,8 @@
+- visual for computer  
+- visual for vpn server 
+- visual for hacker  
+- visual for traffic logger  
+- use a button to turn the vpn or turn it off( it shows : connnecting disconnected and connected)
+- when the vpn is on it shows the ip address as hidden.
+- interactive message with user that is encrypted when the vpn is on and when the vpn is off it is shown in plain text when the message is decrypted 
+- when the vpn is turned off a message will be shown and the real ip address will be shown  and the plain message that was which can be intercepted by the hacker.

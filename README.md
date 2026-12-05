@@ -1,18 +1,46 @@
 Brinda :
 - EncryptionMethod: AES encryption/decryption and Base64 encoding.
-- VirtualTunnel: Packet encapsulation and decapsulation logic.
+        Does the actual "VPN" work, takes a Packet and scrambles the message, swaps user's real IP with VpnServer's IP
+- VirtualTunnel: Packet encapsulation and decapsulation logic. 
 - VpnConnections: State machine (DISCONNECTED, CONNECTING, CONNECTED) and background Task threads.
 
 Sarahi: 
-- Packet: Network packet data fields and getters/setters.
-- VpnServer: Server location, IP, and latency properties.
+- Packet: Network packet data fields and getters/setters. 
+        Holds a String message and a String ipAddress
+- VpnServer: Server location, IP, and latency properties( delay characteristics).
+        Holds a server's String country (like "Japan") and its fake String newIpAddress
 
 Soleil :
-- ClientDevice: Stores the local ISP IP and generates simulated outgoing traffic.
+- ClientDevice: Stores the local ISP IP and generates simulated outgoing traffic. 
 - TrafficLogger: Formats timestamped packet logs for the live inspector console.
 - Main: Initializes the backend engine and launches the primary JavaFX Stage.
 
 Jacqueline :
-TrafficVisualizer: Custom JavaFX Pane that draws nodes and animates packets.
-DashboardController: Connects UI buttons, dropdowns, and status badges to ConnectionManager.
+Visualizer: Custom JavaFX Pane that draws nodes and animates packets.(visual) (connects with classes)
+Vpnsimulationcontroller: Connects UI buttons, dropdowns, and status badges to VPNconnections
 
+
+-> What each of the files do and how they connect each other 
+
+Soleil's files
+- The client device makes a brand new packet box with the users message and the real Ip address when the VPN is OFF. ClientDevice creates each new packet with the fictional local ISP IP when the VPN is ON. 
+- Traffic loggger uses packet box and saves it text with the time stamp into an array so it can be shown in the screen
+- Main starts the whole simulation and then opens up the javafx window 
+
+Jacqueline's files 
+- The Visualizer looks at the Packet class and if its encrypted or decrypted and then draws the moving shapes on the screen 
+- The Vpnsimulationcontroller controls the whole simulation when someone clicks on the button on the screen it asks the ClientDevice to make a packet and then that is handed to the vpn connections so that it tells it to update  on the screen.
+Jacqueline: Visualizer draws four nodes and animates a packet according to its encrypted flag. VpnSimulationController wires the buttons, dropdown, status, results and log to the other classes.
+
+
+Sarahi's files:
+- Packet holds the message, visible IP and encrypted flag.
+- VpnServer holds the country, replacement IP and delay.
+
+Brinda's files
+- EncryptionMethod encrypts and decrypts with AES-GCM and encodes ciphertext as Base64. 
+- VirtualTunnel wraps and unwraps packets. 
+- VpnConnections manages states, connects on a background JavaFX Task and routes packets.
+
+
+Flow: Main → controller → ClientDevice creates Packet → VpnConnections optionally protects it and passes it through VirtualTunnel → TrafficLogger records it → Visualizer animates it → receiving result is decrypted if needed.
