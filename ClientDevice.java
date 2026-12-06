@@ -1,4 +1,8 @@
-public class ClientDevice extends Packet
+public class ClientDevice
 {
-    
+
+
+
 }
+
+   

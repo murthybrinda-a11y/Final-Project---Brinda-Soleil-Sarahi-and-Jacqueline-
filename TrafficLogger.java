@@ -1,4 +1,6 @@
-public class TrafficLogger extends ClientDevice
+public TrafficLogger
 {
 
-}
+
+    }
+

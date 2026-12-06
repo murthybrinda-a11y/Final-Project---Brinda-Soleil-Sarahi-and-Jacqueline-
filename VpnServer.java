@@ -3,6 +3,7 @@ public class VpnServer
     private final String country;
     private final String newIpAddress;
     private final int delayMs;   
+    
     public VpnServer(String country, String newIpAddress, int delayMs) 
     {
         this.country = country;
