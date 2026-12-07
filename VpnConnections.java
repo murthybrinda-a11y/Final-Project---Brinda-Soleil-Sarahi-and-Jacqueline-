@@ -29,7 +29,8 @@ public class VpnConnections
     }
 
     // Step 1: the user pressed "Turn VPN on"
-    public void startConnecting() {
+    public void startConnecting() 
+    {
         state = CONNECTING;
     }
 
@@ -48,7 +49,8 @@ public class VpnConnections
 
     public Packet protect(Packet original) 
     {
-        if (isConnected()) {
+        if (isConnected()) 
+        {
             return tunnel.encapsulate(original, activeServer);
         }
         return original;   

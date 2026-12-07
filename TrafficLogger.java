@@ -1,6 +1,5 @@
-public TrafficLogger
+public class TrafficLogger
 {
 
-
-    }
+}
 

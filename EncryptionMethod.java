@@ -7,7 +7,8 @@ public class EncryptionMethod
     private SecretKeySpec secretKey;   //  AES key made from the password
 
 
-    public EncryptionMethod(String password) {
+    public EncryptionMethod(String password) 
+    {
         String sixteen = (password + "0000000000000000").substring(0, 16);
         secretKey = new SecretKeySpec(sixteen.getBytes(), "AES");
     }
@@ -26,7 +27,8 @@ public class EncryptionMethod
     }
 
     // Do the same steps backwards: Base64 decode, then AES decrypt.
-    public String decrypt(String encrypted) {
+    public String decrypt(String encrypted)
+     {
         try {
             Cipher cipher = Cipher.getInstance("AES");
             cipher.init(Cipher.DECRYPT_MODE, secretKey);

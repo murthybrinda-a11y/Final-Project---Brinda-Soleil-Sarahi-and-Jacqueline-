@@ -1,6 +1,6 @@
 {
   "editor.colorDecorators": false,
-  "chat.disableAIFeatures": true,
+  "chat.disableAIFeatures": false,
   "chat.agent.enabled": true,
   "chat.includeReferencedInstructions": true,
   "github.copilot.enable": {

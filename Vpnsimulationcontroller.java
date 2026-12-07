@@ -1,4 +1,4 @@
-public Vpnsimulationcontroller
+public class  Vpnsimulationcontroller
 {
 
 }
