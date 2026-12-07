@@ -16,7 +16,7 @@ Soleil :
 - Main: Initializes the backend engine and launches the primary JavaFX Stage.
 
 Jacqueline :
-Visualizer: Custom JavaFX Pane that draws nodes and animates packets.(visual) (connects with classes)
+Visualizer: Custom JavaFX Pane (gridpane question mark) that draws nodes and animates packets.(visual) (connects with classes)
 Vpnsimulationcontroller: Connects UI buttons, dropdowns, and status badges to VPNconnections
 
 

@@ -56,12 +56,12 @@ public class VpnConnections
         return original;   
     }
 
-    public Packet receive(Packet packetOnWire)
+    public Packet receive(Packet packetTravelling)
     {
-        if (packetOnWire.isEncrypted())
+        if (packetTravelling.isEncrypted())
         {
-            return tunnel.decapsulate(packetOnWire);
+            return tunnel.decapsulate(packetTravelling);
         }
-        return packetOnWire;
+        return packetTravelling;
     }
 }
