@@ -1,5 +1,4 @@
 import javafx.geometry.Insets;
-import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
@@ -7,23 +6,23 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
-import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.Hbox;
-import javafx.scene.layout.Priority;
-import javafx.scene.layout.Region;
-import javafx.scene.layout.Vbox;
-import javafx.util.Duration;
+import javafx.scene.layout.Background;
+import javafx.scene.layout.BackgroundFill;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
+import javafx.scene.text.Font;
 public class  Vpnsimulationcontroller
 {
     //connections to other classes with objects
-    private final ClientDevice client = new ClientDevice();
-    private final Trafficlogger logger = new TrafficLogger();
+    private final ClientDevice client = new ClientDevice("73.142.18.55");
+    private final TrafficLogger logger = new TrafficLogger();
     private final TrafficVisualizer visualizer = new TrafficVisualizer();
-    private VpnConnections vpn = new VpnConnections(new VirtualTunnel(new EncryptionMethod("vpnsecret")));
+    private final VpnConnections vpn = new VpnConnections(new VirtualTunnel(new EncryptionMethod("vpnsecret")));
 
 
     //screen parts
-    private Vbox root = new VBox(15);
+    private final VBox root = new VBox(15);
     private final TextField messageBox = new TextField();
     private final Button sendButton = new Button("Send Message");
     private final Button vpnButton = new Button("Turn VPN on");
@@ -38,16 +37,16 @@ public class  Vpnsimulationcontroller
     private final Label hackerText = makeBoxText("Waiting for traffic...");
     private final Label serverText = makeBoxText("VPN is off.");
 
-    public VpnSimulationController()
+    public Vpnsimulationcontroller()
     {
         VpnServer usa = new VpnServer("United States", 40);
         VpnServer germany = new VpnServer("Germany", 110);
-        VpnServer Brazil = new VpnServer("Brazil", 150);
+        VpnServer brazil = new VpnServer("Brazil", 150);
         VpnServer japan = new VpnServer("Japan", 180);
 
         serverDropdown.getItems().add(usa);
         serverDropdown.getItems().add(germany);
-        serverDropdown.getItems().add(Brazil);
+        serverDropdown.getItems().add(brazil);
         serverDropdown.getItems().add(japan);
         serverDropdown.getSelectionModel().selectFirst();
 
@@ -79,12 +78,12 @@ public class  Vpnsimulationcontroller
 
         //rows
         HBox vpnRow = new HBox(10,serverDropdown, vpnButton, statusPill);
-        HBox messageRox = new HBox(10, messageBox, sendButton);
+        HBox messageRow = new HBox(10, messageBox, sendButton);
 
         // the 4 boxes side by side
-        HBox boxes = new Hbox (10, makeBox("You sent","#172554", youSentText),makeBox("Traffic Logger","#422006",loggerArea),makeBox("Hacker Intercept","#450a0a",hackerText),makeBox("VPN Server","#052e16",serverText));
+        HBox boxes = new HBox (10, makeBox("You sent","#172554", youSentText),makeBox("Traffic Logger","#422006",loggerArea),makeBox("Hacker Intercept","#450a0a",hackerText),makeBox("VPN Server","#052e16",serverText));
 
-        root.getChildren().addAll(title,vpnRon,messageRox,warningLabel,visualizer,boxes);
+        root.getChildren().addAll(title, vpnRow, messageRow, warningLabel, visualizer, boxes);
 
 
     }
@@ -104,15 +103,15 @@ public class  Vpnsimulationcontroller
         return text;
     }
     //makes one colored box with a title on top
-    private VBox makebox(String title,String color,Node content){
+    private VBox makeBox(String title,String color,Node content){
         Label heading = new Label(title);
         heading.setTextFill(Color.WHITE);
-        heading.setFont(new Front(16));
+        heading.setFont(new Font(16));
 
         VBox box = new VBox(8,heading,content);
         box.setPadding(new Insets(10));
         box.setPrefWidth(230);
-        box.setBackgroun(new Background(new BackgroundFill(Color.web(color),null,null)));
+        box.setBackground(new Background(new BackgroundFill(Color.web(color),null,null)));
         return box;
 
     }
@@ -134,7 +133,7 @@ public class  Vpnsimulationcontroller
     private void updateStatus()
     {
         if(vpn.isConnected()){
-            statusPill.setText("VPN: Connected to"+vpn.getActvieServer().getCountry());
+            statusPill.setText("VPN: Connected to " + vpn.getActiveServer().getCountry());
             statusPill.setTextFill(Color.LIMEGREEN);
             vpnButton.setText("Turn VPN off");
             serverDropdown.setDisable(true);
@@ -152,7 +151,7 @@ public class  Vpnsimulationcontroller
     //sends the message through all the classes
     private void sendMessage()
     {
-        Packet original = client.createPacket(messageBox.getText());
+        Packet original = ClientDevice.createPacket(messageBox.getText(),client.getUserIp());
         if (original == null)
         {
             warningLabel.setText("Warning: No input!");

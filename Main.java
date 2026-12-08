@@ -16,11 +16,14 @@ public class Main extends Application
     primaryStage.setTitle("VPN Simulation");
     primaryStage.setHeight(1000);
     primaryStage.setWidth(1000);
-    primaryStage.setResizeable(false);
+    primaryStage.setResizable(false);
 
 //get the controller//get the trafficvis
 
-    //Scene scene = new Scene(include stuff here)
+    Vpnsimulationcontroller controller = new Vpnsimulationcontroller();
+    Scene scene = new Scene(controller.getView());
+    primaryStage.setScene(scene);
+    primaryStage.show();
 
    }
 }

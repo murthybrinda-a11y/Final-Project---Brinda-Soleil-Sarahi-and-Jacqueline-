@@ -8,31 +8,35 @@ public class VpnServer
     public VpnServer(String country, int delayMs) 
     {
         this.country = country;
-        this.newIpAddress = fakeIP();
+        this.newIpAddress = fakeIp();
         this.delayMs = delayMs;
     }
     
     //adding empty constructor
     public VpnServer()
     {
-        this.newIpAddress = fakeIP();
+        this.country = " ";
+        this.newIpAddress = fakeIp();
+        this.delayMs = 0;
     }
 
-    public String fakeIP() //soleil - hey queen had to delete the hideIP method bc it was creating a type mismatch error on client
-    {
-        Random rand= new Random();
-        String ip="";
-        while (ip.equals(""))
-        {
-            ip="10." + rand.nextInt(256)+"." + rand.nextInt(256)+ "."+ rand.nextInt(256);
 
+    public String fakeIp()
+    {
+
+        Random rand = new Random();
+        String ip = "";
+        int count = 0;
+
+        while (count < 3)
+        {
+            ip = "10." + rand.nextInt(256) + "."+ rand.nextInt(256) + "."+ rand.nextInt(256);
+            count++;
         }
+
         return ip;
     }
-    //public void hideIP(Packet packet)
-    //{
-     //   packet.setSendingIp(newIpAddress);
-  //  }
+
 
     public String getCountry() 
     { 
