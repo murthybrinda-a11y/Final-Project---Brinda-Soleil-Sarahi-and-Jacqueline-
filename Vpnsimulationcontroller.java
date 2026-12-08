@@ -173,7 +173,7 @@ public class  Vpnsimulationcontroller
         else
             serverText.setText("Not used. VPN is off.");
 
-        loggerArea.setText(logger.getLogText());
+        loggerArea.setText(logger.getLogTxt());
         messageBox.clear();
     }
 }
